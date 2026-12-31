@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "author": "Ghanmi Ayoub",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-breadboard", "id": "bb1", "top": 102.6, "left": 118, "attrs": {} },
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": -163.2, "left": 110.44, "attrs": {} },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -47.7,
+      "left": -15,
+      "attrs": { "temperature": "4", "humidity": "0" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "dht1:VCC", "bb1:bp.1", "red", [ "v0" ] ],
+    [ "dht1:GND", "bb1:bn.1", "black", [ "v0" ] ],
+    [ "dht1:SDA", "bb1:1b.f", "green", [ "v0" ] ],
+    [ "esp:15", "bb1:1b.g", "green", [ "v0" ] ],
+    [ "esp:3V3", "bb1:bp.50", "red", [ "h691.35", "v403.2" ] ],
+    [ "esp:GND.3", "bb1:bn.50", "black", [ "h576", "v374.4" ] ]
+  ],
+  "dependencies": {}
+}
